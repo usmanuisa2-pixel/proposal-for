@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Proposal for Aminatou Charifa</title>
+<style>
+    * {margin:0; padding:0; box-sizing:border-box;}
+    body {
+        font-family: "Poppins", sans-serif;
+        height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: linear-gradient(120deg, #ff5f6d, #ffc371);
+        color: white;
+        overflow: hidden;
+        text-align: center;
+    }
+    .container {
+        background: rgba(255,255,255,0.15);
+        padding: 30px;
+        border-radius: 25px;
+        width: 90%;
+        max-width: 450px;
+        backdrop-filter: blur(10px);
+        animation: fadeIn 1.4s ease-in-out;
+    }
+    @keyframes fadeIn {
+        from {opacity: 0; transform: translateY(30px);}
+        to {opacity: 1; transform: translateY(0);}
+    }
+    h1 { font-size: 26px; margin-bottom: 10px; text-shadow: 0 3px 8px rgba(0,0,0,0.3);}
+    p { font-size: 18px; margin-bottom: 25px; min-height: 60px;}
+    .btn-group button {
+        padding: 14px 20px;
+        border: none;
+        border-radius: 30px;
+        cursor: pointer;
+        margin: 0 10px;
+        font-size: 16px;
+        transition: 0.3s;
+    }
+    .yes-btn {background: #fff; color: #ff5f6d; font-weight: bold;}
+    .yes-btn:hover { transform: scale(1.1); }
+    .no-btn {background: #ff5f6d; color: #fff; font-weight: 500;}
+    .no-btn:hover { transform: scale(1.1); }
+    .heart {
+        position: fixed;
+        font-size: 22px;
+        animation: float 4s linear infinite;
+        opacity: 0.8;
+        pointer-events: none;
+    }
+    @keyframes float {
+        0% {transform: translateY(0) scale(1);}
+        100% {transform: translateY(-600px) scale(0.8); opacity: 0;}
+    }
+    @media(max-width: 400px){
+        h1 { font-size: 22px; }
+        p { font-size: 16px; }
+        .btn-group button { padding: 12px 18px; font-size: 14px; }
+    }
+</style>
+</head>
+<body>
+
+<div class="container">
+    <h1>To My Love, <br> Aminatou Charifa</h1>
+    <p id="message"></p>
+    <div class="btn-group" id="buttons" style="display:none;">
+        <button class="yes-btn" onclick="sayYes()">Yes 💍</button>
+        <button class="no-btn" onclick="sayNo()">No 💔</button>
+    </div>
+</div>
+
+<script>
+/* Floating hearts */
+function createHeart() {
+    const heart = document.createElement("div");
+    heart.innerHTML = "❤️";
+    heart.className = "heart";
+    heart.style.left = Math.random() * window.innerWidth + "px";
+    heart.style.fontSize = (15 + Math.random()*20) + "px";
+    document.body.appendChild(heart);
+    setTimeout(() => heart.remove(), 4000);
+}
+setInterval(createHeart, 300);
+
+/* Typing effect */
+const messages = [
+    "You are the joy in my heart…",
+    "The light in my future…",
+    "Every moment with you is a treasure…",
+    "Aminatou Charifa,",
+    "Will you marry me?"
+];
+
+let i = 0;
+let charIndex = 0;
+const speed = 60;
+const messageEl = document.getElementById("message");
+const buttons = document.getElementById("buttons");
+
+function typeMessage() {
+    if (i < messages.length) {
+        if (charIndex < messages[i].length) {
+            messageEl.textContent += messages[i].charAt(charIndex);
+            charIndex++;
+            setTimeout(typeMessage, speed);
+        } else {
+            messageEl.textContent += "\n";
+            i++;
+            charIndex = 0;
+            setTimeout(typeMessage, speed + 200);
+        }
+    } else {
+        buttons.style.display = "block"; // show buttons after typing
+    }
+}
+
+typeMessage();
+
+/* Button actions */
+function sayYes() {
+    document.body.innerHTML = `
+        <div class="container">
+            <h1>She said YES! 💞</h1>
+            <p>I promise to love you forever, Aminatou ❤️</p>
+        </div>
+    `;
+}
+
+function sayNo() {
+    document.body.innerHTML = `
+        <div class="container">
+            <h1>It's okay 💔</h1>
+            <p>I still respect and cherish you, Aminatou.</p>
+        </div>
+    `;
+}
+</script>
+
+</body>
+</html>
